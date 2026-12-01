@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3b32">
+  <title>হেদায়েতের পথ | আলোর পথে, ইসলামের পথে</title>
+  <meta name="description" content="কোরআন, হাদিস, দৈনন্দিন দোয়া ও ইসলামিক শিক্ষার বাংলা সংগ্রহ।">
+  <style>
+    :root{
+      --forest:#082f29;--deep:#061f1c;--green:#145b4b;--mint:#dcebe2;
+      --gold:#d8b66e;--gold-light:#f0dfb5;--paper:#fbf8f0;
+      --ink:#20332c;--muted:#687970;--line:#e9e1d1;--white:#fffefa;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif;line-height:1.75}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;z-index:10;background:rgba(6,31,28,.97);backdrop-filter:blur(12px);border-bottom:1px solid #d8b66e55}
+    .nav{max-width:1160px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:1.3rem;font-weight:850;letter-spacing:.1px}
+    .brand:before{content:"☾";display:grid;place-items:center;width:38px;height:38px;border:1px solid #d8b66e88;border-radius:50%;color:var(--gold);font-size:1.5rem}
+    .brand span{color:var(--gold)}
+    nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap}
+    nav a{font-size:.91rem;color:#e4eee8;transition:color .2s}
+    nav a:hover{color:var(--gold)}
+    .hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:88px 20px 94px;background:
+      radial-gradient(ellipse at 50% 115%,#236b56 0,transparent 48%),
+      radial-gradient(circle at 85% 15%,#286a59 0,transparent 27%),
+      linear-gradient(135deg,var(--deep),var(--forest) 60%,#104b3e)}
+    .hero:before,.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d8b66e35;transform:rotate(45deg);pointer-events:none}
+    .hero:before{left:-150px;top:15px;box-shadow:0 0 0 18px #d8b66e0c,0 0 0 38px #d8b66e0a}
+    .hero:after{right:-150px;bottom:-90px;box-shadow:0 0 0 18px #d8b66e0c,0 0 0 38px #d8b66e0a}
+    .hero-inner{position:relative;z-index:1;max-width:780px;margin:auto}
+    .ornament{color:var(--gold);font-size:2.7rem;line-height:1;margin-bottom:18px;text-shadow:0 4px 20px #0005}
+    .hero h1{font-size:clamp(2.35rem,7vw,4.2rem);line-height:1.25;margin:0 0 12px;font-weight:900;letter-spacing:.3px}
+    .hero p{max-width:660px;margin:0 auto 28px;color:#e0eee7;font-size:1.08rem}
+    .hero .tagline{display:inline-block;color:var(--gold-light);font-size:.9rem;letter-spacing:1.5px;margin-bottom:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#f0d99e,var(--gold));color:#17392f;padding:12px 25px;border-radius:999px;font-weight:800;box-shadow:0 8px 22px #0003;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0004}
+    main{max-width:1160px;margin:auto;padding:58px 22px}
+    .intro{text-align:center;max-width:740px;margin:0 auto 34px}
+    .eyebrow{color:#a17b32;font-size:.82rem;font-weight:800;letter-spacing:1.5px}
+    .intro h2,.section h2{font-size:clamp(1.55rem,4vw,2.1rem);color:var(--forest);margin:5px 0 8px}
+    .intro p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:19px}
+    .card{position:relative;overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:19px;padding:25px 23px 23px;box-shadow:0 8px 25px #193b2d0a;transition:transform .22s,box-shadow .22s,border-color .22s}
+    .card:after{content:"";position:absolute;width:90px;height:90px;right:-45px;top:-45px;border:1px solid #d8b66e55;transform:rotate(45deg)}
+    .card:hover{transform:translateY(-5px);box-shadow:0 15px 32px #193b2d16;border-color:#d8b66e}
+    .icon{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#edf4ee;color:var(--green);font-size:1.8rem}
+    .card h3{font-size:1.18rem;margin:13px 0 6px;color:var(--forest)}
+    .card p{font-size:.94rem;color:var(--muted);margin:0 0 14px}
+    .small{font-size:.84rem;color:#9a7839;font-weight:700}
+    .section{margin-top:62px}
+    .section h2{text-align:center;margin-bottom:20px}
+    .quote{position:relative;max-width:900px;margin:auto;background:linear-gradient(120deg,#eaf2e9,#f5f0e3);border:1px solid #dce5d8;border-radius:20px;padding:25px 28px 22px;box-shadow:0 10px 28px #193b2d09}
+    .quote:before{content:"❝";position:absolute;top:-17px;left:22px;color:var(--gold);font-size:3rem;line-height:1}
+    .quote p{margin:8px 0;color:#34483e}
+    .quote .small{color:#65776d;font-weight:500}
+    footer{position:relative;overflow:hidden;background:linear-gradient(135deg,#061f1c,#0d4035);color:#dce9e2;text-align:center;padding:36px 20px;margin-top:35px;border-top:3px solid var(--gold)}
+    footer strong{font-size:1.25rem;color:var(--gold-light)}
+    footer .small{display:inline-block;margin-top:7px;color:#b8cbc1;font-weight:400}
+    @media(max-width:700px){
+      .nav{align-items:flex-start;flex-direction:column;padding:11px 17px;gap:9px}
+      nav{gap:8px 15px}
+      nav a{font-size:.86rem}
+      .hero{padding:67px 18px 73px}
+      .hero p{font-size:1rem}
+      main{padding:43px 16px}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .card{padding:18px 15px;border-radius:16px}
+      .card h3{font-size:1.05rem}
+      .card p{font-size:.87rem}
+      .icon{width:46px;height:46px;font-size:1.55rem}
+      .quote{padding:23px 18px 18px}
+    }
+    @media(max-width:390px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#">হেদায়েতের <span>পথ</span></a>
+    <nav aria-label="প্রধান মেনু">
+      <a href="#home">হোম</a><a href="#quran">কোরআন</a><a href="#hadith">হাদিস</a>
+      <a href="#dua">দোয়া</a><a href="#learning">ইসলামিক শিক্ষা</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+  <div class="ornament">☾</div>
+  <div class="tagline">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>হেদায়েতের পথ</h1>
+  <p>আলোর পথে, ইসলামের পথে — কোরআন, সহিহ হাদিস ও দৈনন্দিন জীবনের ইসলামিক শিক্ষার একটি বাংলা উদ্যোগ।</p>
+  <a class="btn" href="#topics">শেখা শুরু করুন　✦</a>
+  </div>
+</section>
+
+<main>
+  <section class="intro" id="topics">
+    <div class="eyebrow">জ্ঞান • আমল • সুন্দর জীবন</div>
+    <h2>জ্ঞান অর্জনের যাত্রা শুরু হোক</h2>
+    <p>সহজ বাংলায় নির্ভরযোগ্য ইসলামিক জ্ঞান পড়ুন, বুঝুন এবং জীবনে কাজে লাগানোর চেষ্টা করুন।</p>
+  </section>
+
+  <section class="grid">
+    <article class="card" id="quran"><div class="icon">📖</div><h3>আল-কোরআন</h3><p>কোরআনের সূরা, বাংলা অর্থ ও ব্যাখ্যার জন্য নির্ভরযোগ্য উৎসের লিংক যুক্ত করা হবে।</p><span class="small">শিগগিরই আসছে</span></article>
+    <article class="card" id="hadith"><div class="icon">📚</div><h3>সহিহ হাদিস</h3><p>হাদিসের মূল গ্রন্থ, অধ্যায় ও নম্বরসহ যাচাইকৃত হাদিস প্রকাশ করা হবে।</p><span class="small">শিগগিরই আসছে</span></article>
+    <article class="card" id="dua"><div class="icon">🤲</div><h3>দৈনন্দিন দোয়া</h3><p>দৈনন্দিন জীবনের দোয়া, উচ্চারণ, অর্থ এবং সূত্র যুক্ত করা হবে।</p><span class="small">শিগগিরই আসছে</span></article>
+    <article class="card"><div class="icon">🕌</div><h3>নামাজ</h3><p>নামাজের শিক্ষা, নিয়ম ও সময়সূচির নির্ভরযোগ্য তথ্য যুক্ত করা হবে।</p><span class="small">শিগগিরই আসছে</span></article>
+    <article class="card" id="learning"><div class="icon">🌙</div><h3>ইসলামিক শিক্ষা</h3><p>আদব, আখলাক, নবী-রাসূলদের জীবনী ও শিশু-কিশোরদের উপযোগী শিক্ষামূলক লেখা।</p><span class="small">শিগগিরই আসছে</span></article>
+    <article class="card"><div class="icon">❔</div><h3>প্রশ্ন ও উত্তর</h3><p>সাধারণ ইসলামিক প্রশ্নের উত্তর দলিল ও নির্ভরযোগ্য আলেমের সূত্রসহ প্রকাশ করা হবে।</p><span class="small">শিগগিরই আসছে</span></article>
+  </section>
+
+  <section class="section">
+    <h2>আমাদের অঙ্গীকার</h2>
+    <div class="quote">
+      <p>ইসলাম সম্পর্কে কোনো লেখা প্রকাশের আগে কোরআন, নির্ভরযোগ্য হাদিসগ্রন্থ এবং যোগ্য আলেমের ব্যাখ্যা থেকে তথ্য যাচাই করা হবে। মতভেদপূর্ণ বিষয়ে একপক্ষীয় সিদ্ধান্ত না দিয়ে প্রয়োজনীয় প্রেক্ষাপট উল্লেখ করা হবে।</p>
+      <p class="small">এই সাইটটি শিক্ষামূলক উদ্যোগ; ব্যক্তিগত ফতোয়া বা জরুরি ধর্মীয় সিদ্ধান্তের জন্য যোগ্য আলেমের পরামর্শ নিন।</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>হেদায়েতের পথ</strong><br>
+  আলোর পথে, ইসলামের পথে<br>
+  <span class="small">© 2026 হেদায়েতের পথ। জ্ঞান ছড়াই, সত্যতা যাচাই করে।</span>
+</footer>
+</body>
+</html>
