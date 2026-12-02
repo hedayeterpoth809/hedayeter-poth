@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>দৈনিক ইসলামিক কুইজ | হেদায়েতের পথ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8f2;
+      color: #173d2b;
+      padding: 20px;
+      text-align: center;
+    }
+    .quiz-box {
+      max-width: 500px;
+      margin: 25px auto;
+      background: white;
+      padding: 22px;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px #ccc;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      background: #176b45;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result { font-weight: bold; }
+    a { color: #176b45; }
+  </style>
+</head>
+<body>
+
+  <h1>📘 দৈনিক ইসলামিক কুইজ</h1>
+  <p>হেদায়েতের পথ</p>
+
+  <div class="quiz-box">
+    <h3 id="question">প্রশ্ন এখানে আসবে</h3>
+    <div id="options"></div>
+    <p id="result"></p>
+    <button onclick="nextQuestion()">পরবর্তী প্রশ্ন</button>
+    <p>স্কোর: <span id="score">0</span></p>
+  </div>
+
+  <a href="index.html">← হোমপেজে ফিরে যাও</a>
+
+<script>
+const quiz = [
+  {
+    q: "ইসলামের পবিত্র গ্রন্থ কোনটি?",
+    options: ["তাওরাত", "আল-কুরআন", "ইঞ্জিল", "যাবুর"],
+    answer: 1
+  },
+  {
+    q: "মুসলিমদের দিনে কত ওয়াক্ত ফরজ নামাজ?",
+    options: ["৩ ওয়াক্ত", "৪ ওয়াক্ত", "৫ ওয়াক্ত", "৬ ওয়াক্ত"],
+    answer: 2
+  },
+  {
+    q: "রমজান মাসে মুসলিমরা কী পালন করেন?",
+    options: ["হজ", "রোজা", "কুরবানি", "আকিকা"],
+    answer: 1
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+  answered = false;
+  document.getElementById("result").textContent = "";
+  document.getElementById("question").textContent = quiz[current].q;
+  document.getElementById("options").innerHTML = "";
+
+  quiz[current].options.forEach((option, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = option;
+    btn.onclick = () => checkAnswer(index);
+    document.getElementById("options").appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  if (answered) return;
+  answered = true;
+
+  if (index === quiz[current].answer) {
+    score++;
+    document.getElementById("result").textContent = "সঠিক উত্তর! আলহামদুলিল্লাহ";
+  } else {
+    document.getElementById("result").textContent =
+      "ভুল উত্তর। সঠিক উত্তর: " + quiz[current].options[quiz[current].answer];
+  }
+
+  document.getElementById("score").textContent = score;
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= quiz.length) {
+    document.getElementById("question").textContent =
+      "কুইজ শেষ! তোমার স্কোর: " + score + "/" + quiz.length;
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("result").textContent = "";
+    return;
+  }
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
