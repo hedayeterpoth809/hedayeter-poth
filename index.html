@@ -238,5 +238,129 @@ Founder & Creator<br>
   color: #555;
 }
 </style>
+  
+<!-- Daily Islamic Quiz -->
+<section id="daily-quiz" style="max-width:900px;margin:30px auto;padding:20px;background:#fffdf5;border:1px solid #e5d5a5;border-radius:18px;font-family:system-ui;text-align:center">
+  <h2 style="color:#145b4b">🌙 আজকের ইসলামিক কুইজ</h2>
+  <p>সঠিক উত্তর নির্বাচন করো</p>
+
+  <h3 id="quiz-question"></h3>
+  <div id="quiz-options" style="display:grid;gap:10px"></div>
+  <p id="quiz-result" style="font-weight:bold"></p>
+  <button id="quiz-next" style="display:none;padding:12px 20px;background:#145b4b;color:white;border:0;border-radius:10px">
+    পরের প্রশ্ন
+  </button>
+</section>
+
+<!-- Kids Islamic Stories -->
+<section id="kids-stories" style="max-width:900px;margin:30px auto;padding:20px;font-family:system-ui">
+  <h2 style="text-align:center;color:#145b4b">📚 ছোটদের ইসলামিক গল্প</h2>
+  <p style="text-align:center;color:#666">গল্পের মাধ্যমে সুন্দর শিক্ষা</p>
+
+  <article style="background:#fffdf5;padding:18px;border-radius:15px;margin:15px 0;border:1px solid #eadfca">
+    <h3>🌱 সত্য কথা বলার সাহস</h3>
+    <p>রাফি খেলতে গিয়ে বন্ধুর ফুলের টব ভেঙে ফেলল। প্রথমে সে ভয় পেল, কিন্তু পরে সত্যি কথা বলে ক্ষমা চাইল। বন্ধু তাকে ক্ষমা করল। দুজনে মিলে নতুন গাছ লাগাল।</p>
+    <strong>শিক্ষা: সত্য বলা এবং ভুল হলে ক্ষমা চাওয়া ভালো গুণ।</strong>
+  </article>
+
+  <article style="background:#fffdf5;padding:18px;border-radius:15px;margin:15px 0;border:1px solid #eadfca">
+    <h3>🤲 দয়ার ছোট্ট কাজ</h3>
+    <p>মারিয়াম দেখল, এক বৃদ্ধা বাজারের ব্যাগ নিয়ে হাঁটতে কষ্ট পাচ্ছেন। সে পরিবারের বড়দের অনুমতি নিয়ে বৃদ্ধাকে সাহায্য করল। বৃদ্ধা তার জন্য দোয়া করলেন।</p>
+    <strong>শিক্ষা: মানুষের উপকার করা সুন্দর কাজ।</strong>
+  </article>
+
+  <article style="background:#fffdf5;padding:18px;border-radius:15px;margin:15px 0;border:1px solid #eadfca">
+    <h3>🕊️ ক্ষমা করতে শেখা</h3>
+    <p>খেলার সময় সামি ও নাবিলের মধ্যে ঝগড়া হলো। পরে সামি শান্তভাবে কথা বলে ক্ষমা চাইল। নাবিলও তাকে ক্ষমা করল। তারা আবার একসঙ্গে খেলল।</p>
+    <strong>শিক্ষা: ধৈর্য ও ক্ষমা বন্ধুত্বকে সুন্দর করে।</strong>
+  </article>
+
+  <p style="text-align:center;font-size:13px;color:#777">
+    গল্পগুলো শিশুদের নৈতিক শিক্ষা দেওয়ার জন্য তৈরি কাল্পনিক গল্প।
+  </p>
+</section>
+
+<script>
+(function(){
+  const questions = [
+    {
+      q: "ইসলামের পবিত্র গ্রন্থের নাম কী?",
+      options: ["আল-কোরআন", "ইঞ্জিল", "তাওরাত"],
+      answer: 0,
+      explain: "আল-কোরআন মুসলমানদের পবিত্র গ্রন্থ।"
+    },
+    {
+      q: "প্রতিদিন কয় ওয়াক্ত ফরজ নামাজ আদায় করা হয়?",
+      options: ["৩ ওয়াক্ত", "৫ ওয়াক্ত", "৭ ওয়াক্ত"],
+      answer: 1,
+      explain: "ফরজ নামাজ পাঁচ ওয়াক্ত।"
+    },
+    {
+      q: "রমজান মাসে মুসলমানরা কোন ইবাদত পালন করেন?",
+      options: ["রোজা", "হজ", "কুরবানি"],
+      answer: 0,
+      explain: "রমজান মাসে রোজা রাখা ফরজ।"
+    },
+    {
+      q: "কাবা শরিফ কোন শহরে অবস্থিত?",
+      options: ["মদিনা", "মক্কা", "ঢাকা"],
+      answer: 1,
+      explain: "কাবা শরিফ মক্কা নগরীতে অবস্থিত।"
+    },
+    {
+      q: "ইসলাম আমাদের কেমন আচরণ করতে শেখায়?",
+      options: ["অহংকার", "অন্যায়", "সদাচরণ"],
+      answer: 2,
+      explain: "ইসলাম সদাচরণ ও ন্যায়বিচার শেখায়।"
+    }
+  ];
+
+  let index = Math.floor(Date.now() / 86400000) % questions.length;
+
+  const question = document.getElementById("quiz-question");
+  const options = document.getElementById("quiz-options");
+  const result = document.getElementById("quiz-result");
+  const next = document.getElementById("quiz-next");
+
+  function showQuestion(){
+    const item = questions[index];
+    question.textContent = item.q;
+    options.innerHTML = "";
+    result.textContent = "";
+    next.style.display = "none";
+
+    item.options.forEach(function(option, i){
+      const button = document.createElement("button");
+      button.textContent = option;
+      button.style.cssText =
+        "padding:12px;border:1px solid #d9cda8;border-radius:10px;background:white;color:#20332c;font-size:16px;cursor:pointer";
+
+      button.onclick = function(){
+        Array.from(options.children).forEach(function(btn){
+          btn.disabled = true;
+        });
+
+        if(i === item.answer){
+          result.textContent = "✅ সঠিক উত্তর! " + item.explain;
+        } else {
+          result.textContent =
+            "সঠিক উত্তর: " + item.options[item.answer] + "। " + item.explain;
+        }
+
+        next.style.display = "inline-block";
+      };
+
+      options.appendChild(button);
+    });
+  }
+
+  next.onclick = function(){
+    index = (index + 1) % questions.length;
+    showQuestion();
+  };
+
+  showQuestion();
+})();
+</script>
 </body>
 </html>
