@@ -10,71 +10,122 @@
 <style>
 * { box-sizing: border-box; }
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f2fff5;
-  color: #17452f;
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ছোটদের ইসলামিক গল্প | হেদায়েতের পথ</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(#dff7ff,#efffe9);
+  color:#17452d;
 }
-header {
-  background: linear-gradient(135deg, #087f5b, #38b000);
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-  border-radius: 0 0 30px 30px;
+header{
+  background:#fff;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  box-shadow:0 3px 10px #b7d9c3;
 }
-header h1 { margin: 5px; font-size: 28px; }
-header p { margin: 8px; }
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 18px;
+.logo{font-size:22px;font-weight:bold;color:#087f45}
+nav a{
+  display:inline-block;
+  padding:10px;
+  color:#17452d;
+  text-decoration:none;
+  font-weight:bold;
 }
-.story-card {
-  background: white;
-  border-radius: 20px;
-  padding: 18px;
-  margin: 20px 0;
-  box-shadow: 0 5px 15px #d8eadc;
+.hero{
+  text-align:center;
+  padding:30px 15px;
+  background:linear-gradient(135deg,#0b874a,#54c66b);
+  color:white;
 }
-.cartoon {
-  background: linear-gradient(135deg, #d8f3dc, #fff3bf);
-  border-radius: 15px;
-  text-align: center;
-  font-size: 65px;
-  padding: 25px;
+.hero h1{font-size:30px;margin:5px}
+.hero p{font-size:18px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
 }
-.story-card h2 { color: #087f5b; }
-.story-card p { line-height: 1.9; }
-.lesson {
-  background: #e8f5e9;
-  padding: 12px;
-  border-radius: 10px;
-  font-weight: bold;
+.card{
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  text-align:center;
+  box-shadow:0 5px 14px #b8d8bd;
+  padding-bottom:18px;
 }
-.video-box {
-  background: #e9f7ef;
-  padding: 15px;
-  border-radius: 15px;
-  text-align: center;
+.cartoon{
+  font-size:75px;
+  padding:25px 10px;
+  background:linear-gradient(135deg,#baf3c5,#fff4b8);
 }
-.video-box iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 0;
-  border-radius: 12px;
+.card h3{margin:15px 8px 8px;color:#087f45}
+.card p{padding:0 12px;line-height:1.7}
+button{
+  border:0;
+  border-radius:25px;
+  background:#087f45;
+  color:white;
+  padding:12px 22px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
 }
-.home {
-  display: inline-block;
-  background: #087f5b;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 25px;
-  text-decoration: none;
+.lesson{
+  background:#fff4c7;
+  padding:18px;
+  border-radius:15px;
+  margin:20px 0;
+  line-height:1.8;
 }
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #47745b;
+.video{
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  margin:25px 0;
+  box-shadow:0 5px 14px #b8d8bd;
+}
+.video iframe{
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:15px;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0009;
+  padding:15px;
+  z-index:10;
+  overflow:auto;
+}
+.modal-box{
+  background:white;
+  max-width:600px;
+  margin:40px auto;
+  padding:25px;
+  border-radius:20px;
+  line-height:1.9;
+}
+.close{float:right;background:#b83232}
+footer{
+  text-align:center;
+  padding:25px;
+  background:#087f45;
+  color:white;
 }
 </style>
 </head>
@@ -82,66 +133,130 @@ footer {
 <body>
 
 <header>
-  <h1>📖 ছোটদের ইসলামিক গল্প</h1>
-  <p>হেদায়েতের পথ — সুন্দর গল্প, সুন্দর শিক্ষা</p>
+  <div class="logo">🌙 হেদায়েতের পথ</div>
+  <nav>
+    <a href="index.html">🏠 হোম</a>
+    <a href="quiz.html">🏆 কুইজ</a>
+    <a href="stories.html">📖 ছোটদের গল্প</a>
+  </nav>
 </header>
+
+<section class="hero">
+  <h1>🌳 ছোটদের ইসলামিক গল্প</h1>
+  <p>সুন্দর গল্প, সুন্দর শিক্ষা</p>
+</section>
 
 <div class="container">
 
-  <div class="story-card">
-    <div class="cartoon">🌳👦🏻🐦</div>
-    <h2>১. দয়ালু ছোট্ট বালক</h2>
-    <p>
-      একদিন ছোট্ট হাসান স্কুল থেকে বাড়ি ফিরছিল।
-      পথে সে একটি পাখিকে পানির জন্য ছটফট করতে দেখল।
-      হাসান একটি পাত্রে পানি এনে পাখিটির সামনে রাখল।
-      পাখিটি পানি পান করে উড়ে গেল।
-      হাসান খুব আনন্দ পেল।
-    </p>
-    <div class="lesson">🌟 শিক্ষা: প্রাণীদের প্রতি দয়া করতে হবে।</div>
+<h2 style="text-align:center">📚 আমাদের গল্পের ভাণ্ডার</h2>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="cartoon">👦🏻🐦🌳</div>
+    <h3>দয়ালু ছোট্ট বালক</h3>
+    <p>একটি পাখিকে সাহায্য করল ছোট্ট হাসান...</p>
+    <button onclick="openStory(0)">📖 গল্পটি পড়ুন</button>
   </div>
 
-  <div class="story-card">
+  <div class="card">
     <div class="cartoon">👦🏻📚🕌</div>
-    <h2>২. সত্যবাদী আমিন</h2>
-    <p>
-      আমিন একদিন খেলতে গিয়ে বন্ধুর একটি বই নষ্ট করে ফেলল।
-      সে ভয় পেলেও বন্ধুর কাছে সত্য কথা বলল এবং ক্ষমা চাইল।
-      বন্ধু তাকে ক্ষমা করল।
-      আমিন বুঝল, সত্য কথা বললে বিশ্বাস বাড়ে।
-    </p>
-    <div class="lesson">🌟 শিক্ষা: সবসময় সত্য কথা বলতে হবে।</div>
+    <h3>সত্যবাদী আমিন</h3>
+    <p>ভুল করেও সত্য কথা বলল আমিন...</p>
+    <button onclick="openStory(1)">📖 গল্পটি পড়ুন</button>
   </div>
 
-  <div class="story-card">
-    <div class="cartoon">👧🏻🤝👧🏻💖</div>
-    <h2>৩. বন্ধুত্বের উপহার</h2>
-    <p>
-      ছোট্ট মরিয়ম দেখল তার বান্ধবী মন খারাপ করে আছে।
-      সে নিজের খেলনা ভাগ করে দিল এবং বান্ধবীর সঙ্গে খেলল।
-      দুজনেই খুশি হলো।
-    </p>
-    <div class="lesson">🌟 শিক্ষা: ভাগাভাগি ও সাহায্য করা ভালো কাজ।</div>
+  <div class="card">
+    <div class="cartoon">👧🏻🎁💖</div>
+    <h3>বন্ধুত্বের উপহার</h3>
+    <p>বন্ধুর সঙ্গে আনন্দ ভাগ করে নিল মরিয়ম...</p>
+    <button onclick="openStory(2)">📖 গল্পটি পড়ুন</button>
   </div>
 
-  <div class="story-card">
-    <h2>🎬 কার্টুন ভিডিও গল্প</h2>
-    <p>এখানে ভবিষ্যতে তোমার তৈরি কার্টুন ভিডিও যোগ করতে পারবে।</p>
-    <div class="video-box">
-      <p>📺 ভিডিও শীঘ্রই আসছে ইনশাআল্লাহ</p>
-      <!-- YouTube video যোগ করতে নিচে iframe বসাবে -->
+  <div class="card">
+    <div class="cartoon">👦🏻🤲🕌</div>
+    <h3>ছোট শিশুর নামাজ</h3>
+    <p>নামাজ শিখতে শুরু করল ছোট্ট রহিম...</p>
+    <button onclick="openStory(3)">📖 গল্পটি পড়ুন</button>
+  </div>
+
+</div>
+
+<div class="lesson">
+  <h2>⭐ গল্পের শিক্ষা</h2>
+  <p>✔ প্রাণীদের প্রতি দয়া করো</p>
+  <p>✔ সবসময় সত্য কথা বলো</p>
+  <p>✔ ভাগাভাগি ও সাহায্য করো</p>
+  <p>✔ নামাজ ও ভালো কাজের অভ্যাস করো</p>
+</div>
+
+<div class="video">
+  <h2>🎬 কার্টুন ভিডিও গল্প</h2>
+  <p>এখানে তোমার YouTube কার্টুন গল্পের ভিডিও দেখানো যাবে।</p>
+
+  <div id="video-area">
+    <p>📺 কার্টুন ভিডিও শীঘ্রই আসছে ইনশাআল্লাহ</p>
+  </div>
+</div>
+
+<p style="text-align:center">
+  <a href="index.html" style="color:#087f45;font-weight:bold">
+    ← হোমপেজে ফিরে যাও
+  </a>
+</p>
+
+</div>
+
+<div class="modal" id="storyModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeStory()">বন্ধ করুন ✖</button>
+    <h2 id="storyTitle"></h2>
+    <p id="storyText"></p>
+    <div class="lesson">
+      <b>🌟 গল্পের শিক্ষা:</b>
+      <p id="storyLesson"></p>
     </div>
   </div>
-
-  <p style="text-align:center">
-    <a class="home" href="index.html">← হোমপেজে ফিরে যাও</a>
-  </p>
-
 </div>
 
 <footer>
   © হেদায়েতের পথ | ইসলামিক শিক্ষা ও গল্প
 </footer>
+
+<script>
+const stories = [
+{
+title:"দয়ালু ছোট্ট বালক",
+text:"একদিন হাসান বাগানে একটি পাখিকে পানির জন্য ছটফট করতে দেখল। সে একটি ছোট পাত্রে পানি এনে পাখিটির সামনে রাখল। পাখিটি পানি পান করে উড়ে গেল। হাসান খুব আনন্দ পেল।",
+lesson:"প্রাণীদের প্রতি দয়া করা ভালো কাজ।"
+},
+{
+title:"সত্যবাদী আমিন",
+text:"আমিন খেলতে গিয়ে বন্ধুর বই নষ্ট করে ফেলল। সে ভয় পেলেও বন্ধুর কাছে সত্য কথা বলল এবং ক্ষমা চাইল। বন্ধু তাকে ক্ষমা করল। আমিন বুঝল, সত্য কথা বললে বিশ্বাস বাড়ে।",
+lesson:"সবসময় সত্য কথা বলতে হবে।"
+},
+{
+title:"বন্ধুত্বের উপহার",
+text:"মরিয়ম দেখল তার বান্ধবীর মন খারাপ। সে নিজের খেলনা ভাগ করে দিল এবং বান্ধবীর সঙ্গে খেলল। দুজনেই খুশি হলো।",
+lesson:"অন্যের সঙ্গে ভাগাভাগি ও সাহায্য করতে হবে।"
+},
+{
+title:"ছোট শিশুর নামাজ",
+text:"রহিম তার বাবার সঙ্গে মসজিদে যেত। সে ধীরে ধীরে নামাজের নিয়ম শিখতে শুরু করল। বাবা তাকে ভালোভাবে শেখাতেন এবং উৎসাহ দিতেন।",
+lesson:"ছোটবেলা থেকেই নামাজ শেখা ও ভালো অভ্যাস গড়ে তোলা উচিত।"
+}
+];
+
+function openStory(i){
+  document.getElementById("storyTitle").textContent=stories[i].title;
+  document.getElementById("storyText").textContent=stories[i].text;
+  document.getElementById("storyLesson").textContent=stories[i].lesson;
+  document.getElementById("storyModal").style.display="block";
+}
+function closeStory(){
+  document.getElementById("storyModal").style.display="none";
+}
+</script>
 
 </body>
 </html>
