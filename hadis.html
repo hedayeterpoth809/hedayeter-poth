@@ -140,40 +140,76 @@ async function loadHadiths() {
       .sort((a, b) => a.hadithnumber - b.hadithnumber);
 
     list.innerHTML = "";
+    
+const titles = {
+  1: "নিয়ত ও আমল",
+  2: "ওহির সূচনা",
+  3: "প্রথম ওহির ঘটনা",
+  4: "ওহি আসার বিরতি",
+  5: "ওয়ারাকা ইবনে নওফল",
+};
 
-    hadiths.forEach(h => {
-      const card = document.createElement("div");
-      card.className = "card";
+hadiths.forEach(h => {
+  const card = document.createElement("div");
+  card.className = "card";
 
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = "সহিহ বুখারি · হাদিস " + h.hadithnumber;
+  const title = document.createElement("div");
+  title.className = "tag";
+  title.style.cursor = "pointer";
+  title.style.display = "block";
+  title.style.padding = "14px";
+  title.style.fontSize = "17px";
 
-      const arabic = document.createElement("div");
-      arabic.className = "arabic";
-      arabic.dir = "rtl";
-      arabic.textContent = h.text;
+  const hadithTitle =
+    titles[h.hadithnumber] ||
+    "হাদিস " + h.hadithnumber;
 
-      const meaning = document.createElement("p");
-      meaning.style.lineHeight = "1.9";
-      meaning.style.fontSize = "18px";
-      meaning.textContent =
-        bengaliMap.get(h.hadithnumber) ||
-        "বাংলা অনুবাদ পাওয়া যায়নি।";
+  title.textContent =
+    h.hadithnumber + ". " + hadithTitle + "  ▼";
 
-      const source = document.createElement("div");
-      source.className = "source";
+  const details = document.createElement("div");
+  details.style.display = "none";
+  details.style.marginTop = "18px";
 
-      const link = document.createElement("a");
-      link.href = "https://sunnah.com/bukhari:" + h.hadithnumber;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "মূল হাদিস ও রেফারেন্স";
+  const arabic = document.createElement("div");
+  arabic.className = "arabic";
+  arabic.dir = "rtl";
+  arabic.textContent = h.text;
 
-      source.appendChild(link);
-      card.append(tag, arabic, meaning, source);
-      list.appendChild(card);
-    });
+  const meaning = document.createElement("p");
+  meaning.style.lineHeight = "1.9";
+  meaning.style.fontSize = "18px";
+  meaning.textContent =
+    bengaliMap.get(h.hadithnumber) ||
+    "বাংলা অনুবাদ পাওয়া যায়নি।";
+
+  const source = document.createElement("div");
+  source.className = "source";
+
+  const link = document.createElement("a");
+  link.href =
+    "https://sunnah.com/bukhari:" + h.hadithnumber;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent =
+    "সহিহ বুখারি · হাদিস " + h.hadithnumber;
+
+  source.appendChild(link);
+  details.append(arabic, meaning, source);
+
+  title.addEventListener("click", () => {
+    const isOpen = details.style.display === "block";
+
+    details.style.display = isOpen ? "none" : "block";
+
+    title.textContent =
+      h.hadithnumber + ". " + hadithTitle +
+      (isOpen ? "  ▼" : "  ▲");
+  });
+
+  card.append(title, details);
+  list.appendChild(card);
+});
 
   } catch (error) {
     list.textContent =
