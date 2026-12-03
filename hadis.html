@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>হাদিস | হেদায়েতের পথ</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f3e9;
+  color: #263b30;
+}
+header {
+  background: #174c38;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+header h1 { margin: 10px; }
+nav {
+  background: #103b2b;
+  padding: 12px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 8px;
+}
+.hero {
+  text-align: center;
+  padding: 25px 10px;
+}
+.hero h2 { color: #174c38; }
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 20px;
+  border: 1px solid #e7dfca;
+}
+.tag {
+  display: inline-block;
+  background: #e6f0e8;
+  color: #236344;
+  padding: 7px 13px;
+  border-radius: 20px;
+}
+.arabic {
+  font-family: "Times New Roman", serif;
+  font-size: 27px;
+  line-height: 2;
+  text-align: center;
+  color: #174c38;
+  margin: 25px 0;
+}
+.source {
+  text-align: center;
+  color: #94743b;
+  margin-top: 15px;
+}
+.section-title {
+  color: #174c38;
+  border-left: 4px solid #c5a45b;
+  padding-left: 12px;
+}
+footer {
+  background: #174c38;
+  color: #e6d5a8;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div style="font-size:30px;">☪</div>
+  <h1>হেদায়েতের পথ</h1>
+  <p>কুরআন ও সুন্নাহর আলোয় জীবন গড়ি</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="quran.html">কোরআন</a>
+  <a href="hadis.html">হাদিস</a>
+</nav>
+
+<div class="hero">
+  <h2>📖 আল হাদিস</h2>
+  <p>রাসূলুল্লাহ ﷺ-এর পবিত্র বাণী</p>
+</div>
+
+<div class="container">
+
+<h2 class="section-title">সহিহ বুখারি — প্রথম ৫০টি হাদিস</h2>
+
+<div id="hadith-list">
+  <p>হাদিস লোড হচ্ছে...</p>
+</div>
+
+</div>
+
+<footer>
+  <p>© হেদায়েতের পথ</p>
+  <p>ইসলামের আলো ছড়িয়ে পড়ুক সবার মাঝে</p>
+</footer>
+
+<script>
+async function loadHadiths() {
+  const list = document.getElementById("hadith-list");
+
+  try {
+    const response = await fetch(
+      "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari.min.json"
+    );
+
+    if (!response.ok) throw new Error();
+
+    const data = await response.json();
+
+    const hadiths = data.hadiths
+      .filter(h => h.hadithnumber >= 1 && h.hadithnumber <= 50)
+      .sort((a, b) => a.hadithnumber - b.hadithnumber);
+
+    list.innerHTML = "";
+
+    hadiths.forEach(h => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "সহিহ বুখারি · হাদিস " + h.hadithnumber;
+
+      const arabic = document.createElement("div");
+      arabic.className = "arabic";
+      arabic.dir = "rtl";
+      arabic.textContent = h.text;
+
+      const source = document.createElement("div");
+      source.className = "source";
+
+      const link = document.createElement("a");
+      link.href = "https://sunnah.com/bukhari:" + h.hadithnumber;
+      link.target = "_blank";
+      link.textContent = "মূল হাদিস দেখুন";
+
+      source.appendChild(link);
+      card.append(tag, arabic, source);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent = "হাদিস লোড হয়নি। ইন্টারনেট পরীক্ষা করুন।";
+  }
+}
+
+loadHadiths();
+</script>
+
+</body>
+</html>
