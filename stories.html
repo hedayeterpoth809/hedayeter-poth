@@ -338,6 +338,18 @@ text: "হযরত লুকমান (আ.) তাঁর সন্তানক
 lesson: "সন্তানদের ছোটবেলা থেকেই নৈতিক ও ধর্মীয় শিক্ষা দিতে হবে।"
 }
 ];
+const storyCards = document.getElementById("storyCards");
+stories.forEach((story, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="cartoon">📖 🌿</div>
+    <h3>${story.title}</h3>
+    <p>${story.text.substring(0, 65)}...</p>
+    <button onclick="openStory(${index})">📖 গল্পটি পড়ুন</button>
+  `;
+  storyCards.appendChild(card);
+});
 function openStory(i){
   document.getElementById("storyTitle").textContent=stories[i].title;
   document.getElementById("storyText").textContent=stories[i].text;
