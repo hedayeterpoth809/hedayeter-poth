@@ -47,6 +47,88 @@ footer{text-align:center;background:linear-gradient(135deg,#061f1c,#0d4035);colo
 footer strong{color:#f0dfb5;font-size:1.2rem}
 @media(max-width:600px){.controls{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{gap:9px 15px}.surah-list{grid-template-columns:1fr 1fr}.panel{padding:13px}.surah-btn{padding:10px;font-size:.9rem}}
 @media(max-width:370px){.surah-list{grid-template-columns:1fr}}
+
+/* Hedayeter Poth Homepage Design */
+.welcome-hero{
+min-height:390px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px 15px;
+background:linear-gradient(135deg,#dff5dc,#ffffff,#d7edff);
+color:#075b20;
+}
+.welcome-inner{
+max-width:750px;
+padding:25px;
+background:#ffffffcc;
+border-radius:20px;
+}
+.welcome-tag{
+background:#087b22;
+color:white;
+padding:8px 25px;
+border-radius:30px;
+display:inline-block;
+font-weight:bold;
+}
+.welcome-hero h1{
+font-size:clamp(35px,7vw,70px);
+color:#075b20;
+margin:15px 0;
+}
+.welcome-hero p{
+font-size:20px;
+line-height:1.7;
+}
+.start-link{
+display:inline-block;
+background:#087b22;
+color:white;
+padding:12px 25px;
+border-radius:30px;
+text-decoration:none;
+}
+.home-cards{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:15px;
+padding:25px;
+}
+.home-card{
+padding:22px 12px;
+text-align:center;
+border-radius:18px;
+box-shadow:0 4px 12px #0002;
+}
+.home-card:nth-child(1){background:#d5f8e8}
+.home-card:nth-child(2){background:#fff0cd}
+.home-card:nth-child(3){background:#ffe0e8}
+.home-card:nth-child(4){background:#dcefff}
+.home-card:nth-child(5){background:#f0dcff}
+.home-card .emoji{font-size:45px}
+.home-card h2{color:#075b20}
+.home-card a{
+background:#087b22;
+color:white;
+padding:8px 18px;
+border-radius:25px;
+text-decoration:none;
+display:inline-block;
+}
+.home-ribbon{
+background:#00651f;
+color:white;
+padding:22px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+@media(max-width:700px){
+.home-cards{grid-template-columns:repeat(2,1fr)}
+.home-card:last-child{grid-column:span 2}
+}
 </style>
 </head>
 <body>
@@ -65,11 +147,13 @@ footer strong{color:#f0dfb5;font-size:1.2rem}
   </marquee>
 </div>
 
-<section class="hero" id="home">
-<div class="moon">☾</div>
-<div class="eyebrow" style="color:#f0dfb5">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-<h1>হেদায়েতের পথ</h1>
-<p>পবিত্র কোরআন, হাদিস, ইসলামিক গল্প ও শিক্ষণীয় বিষয়ের মাধ্যমে সত্যের পথে চলুন।</p>
+<section class="welcome-hero" id="home">
+  <div class="welcome-inner">
+    <span class="welcome-tag">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+    <h1>হেদায়েতের পথ</h1>
+    <p>পবিত্র কোরআন, হাদিস, ইসলামী গল্প ও শিক্ষণীয় বিষয় নিয়ে আমাদের এই ছোট্ট আয়োজন।</p>
+    <a class="start-link" href="#quran">কোরআন পড়া শুরু করুন</a>
+  </div>
 </section>
 
 <main id="quran">
