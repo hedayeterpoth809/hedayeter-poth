@@ -318,14 +318,181 @@ footer {
     padding: 20px 10px;
   }
   }
+  
+/* PREMIUM HEADER */
+
+.premium-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  box-shadow: 0 5px 22px rgba(16,45,89,.15);
+}
+
+.top-strip {
+  background: #082653;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px;
+  background: linear-gradient(120deg,#fff,#eaf3ff);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  font-size: 48px;
+}
+
+.header-brand h1 {
+  margin: 0;
+  color: #102D59;
+  font-size: clamp(25px,5vw,43px);
+  font-weight: 900;
+}
+
+.header-brand p {
+  margin: 3px 0;
+  color: #C39729;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.header-brand small {
+  color: #245A91;
+  font-weight: 600;
+}
+
+.header-search {
+  display: flex;
+  border: 2px solid #c8dcfa;
+  border-radius: 30px;
+  overflow: hidden;
+  background: white;
+}
+
+.header-search input {
+  width: 145px;
+  border: 0;
+  padding: 12px;
+  outline: none;
+}
+
+.header-search button {
+  background: #102D59;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 0;
+}
+
+.premium-nav {
+  background: linear-gradient(120deg,#082653,#153B70);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 12px;
+}
+
+.premium-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 25px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.premium-nav a:hover {
+  background: #D6B45A;
+  color: #102D59;
+}
+
+@media(max-width:600px) {
+  .header-main {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px 10px;
+  }
+
+  .brand-icon {
+    font-size: 35px;
+  }
+
+  .header-search {
+    width: 100%;
+  }
+
+  .header-search input {
+    flex: 1;
+    width: 0;
+  }
+
+  .premium-nav {
+    gap: 5px;
+    padding: 9px 5px;
+  }
+
+  .premium-nav a {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+  }
 </style>
 </head>
 <body>
-<header><div class="nav">
-<a class="brand" href="#home">☾ হেদায়েতের <span>পথ</span></a>
-<nav><a href="#home">হোম</a><a href="#quran">আল-কোরআন</a><a href="hadis.html">আল হাদিস</a><a href="#about">আমাদের অঙ্গীকার</a><a href="quiz.html">📘 দৈনিক কুইজ</a>
-<a href="stories.html">📖 ছোটদের গল্প</a><a href="cartoon.html">🎬 কার্টুন গল্প</a></nav>
-</div></header>
+<header class="premium-header">
+  <div class="top-strip">
+    🌙 আল্লাহর পথে চলুন, শান্তি খুঁজে পাবেন ❤️
+  </div>
+
+  <div class="header-main">
+    <div class="header-brand">
+      <div class="brand-icon">📖🌙</div>
+      <div>
+        <h1>হেদায়েতের পথ</h1>
+        <p>Created by Shahriar Jibon</p>
+        <small>জানতে হবে, মানতে হবে, আলোর পথে চলতে হবে</small>
+      </div>
+    </div>
+
+    <form class="header-search"
+      action="https://www.google.com/search"
+      method="get" target="_blank">
+      <input type="hidden" name="q"
+        value="site:hedayeterpoth809.github.io/hedayeter-poth">
+      <input type="search" name="q"
+        placeholder="খুঁজুন...">
+      <button type="submit">🔍</button>
+    </form>
+  </div>
+
+  <nav class="premium-nav">
+    <a href="#home">🏠 হোম</a>
+    <a href="#quran">📖 আল-কোরআন</a>
+    <a href="hadis.html">📚 আল হাদিস</a>
+    <a href="Dua.html">🤲 দোয়া</a>
+    <a href="Zikr.html">📿 জিকির ও তাসবিহ</a>
+    <a href="quiz.html">🏆 কুইজ</a>
+    <a href="stories.html">📖 ছোটদের গল্প</a>
+    <a href="cartoon.html">🎬 কার্টুন গল্প</a>
+    <a href="#about">ℹ️ আমাদের সম্পর্কে</a>
+  </nav>
+</header>
+
 
 <div style="background:#064e3b;color:#fff;padding:18px 0;border-bottom:4px solid #d4af37;font-size:22px;font-weight:bold;">
   <marquee direction="left" scrollamount="12">
