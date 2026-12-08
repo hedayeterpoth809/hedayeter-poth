@@ -206,6 +206,118 @@ footer {
     padding: 30px 16px;
   }
   }
+  
+/* ===== PREMIUM HOMEPAGE REDESIGN ===== */
+
+.welcome-hero {
+  min-height: 370px;
+  padding: 35px 18px;
+  background: linear-gradient(135deg,#102D59,#153B70,#367BB5);
+  color: #fff;
+  border-radius: 0 0 28px 28px;
+  box-shadow: 0 12px 30px rgba(16,45,89,.18);
+}
+
+.welcome-inner {
+  max-width: 760px;
+  padding: 35px 24px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.12);
+}
+
+.welcome-tag {
+  background: #D6B45A;
+  color: #102D59;
+  padding: 11px 24px;
+  border-radius: 30px;
+}
+
+.welcome-hero h1 {
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 22px 0;
+}
+
+.welcome-hero p {
+  color: #F1F6FF;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.start-link {
+  background: #D6B45A;
+  color: #102D59;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .3s;
+}
+
+.start-link:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+  padding: 22px 16px;
+}
+
+.home-card,
+.home-card:nth-child(n) {
+  background: #fff;
+  color: #153B70;
+  border: 1px solid #DCE7F5;
+  border-radius: 22px;
+  padding: 25px 15px;
+  box-shadow: 0 8px 24px rgba(21,59,112,.09);
+  transition: .3s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(21,59,112,.15);
+}
+
+.home-card h2,
+.home-card h3 {
+  color: #153B70;
+}
+
+.home-card a {
+  background: #153B70;
+  color: #fff;
+  border-radius: 30px;
+  padding: 12px 24px;
+  display: inline-block;
+}
+
+@media(max-width:600px) {
+  .welcome-hero {
+    min-height: 320px;
+    padding: 24px 14px;
+  }
+
+  .welcome-inner {
+    padding: 28px 18px;
+  }
+
+  .home-cards {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    padding: 16px 12px;
+  }
+
+  .home-card {
+    padding: 20px 10px;
+  }
+  }
 </style>
 </head>
 <body>
