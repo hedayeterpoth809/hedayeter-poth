@@ -130,6 +130,82 @@ font-weight:bold;
 @media(max-width:700px){
 .home-cards{grid-template-columns:repeat(2,1fr)}
 }
+
+/* PREMIUM ROYAL BLUE DESIGN */
+
+:root {
+  --forest: #153B70;
+  --deep: #102D59;
+  --green: #245A91;
+  --gold: #D6B45A;
+}
+
+body {
+  background: #F3F7FC;
+  color: #172B45;
+}
+
+header {
+  background: #102D59;
+  box-shadow: 0 4px 18px rgba(16,45,89,.18);
+}
+
+.nav {
+  padding: 16px 18px;
+}
+
+.brand {
+  font-size: 1.4rem;
+  letter-spacing: .3px;
+}
+
+.nav a {
+  transition: .25s ease;
+}
+
+.nav a:hover {
+  color: #D6B45A;
+}
+
+.hero, .welcome-hero {
+  background: linear-gradient(135deg,#102D59,#245A91,#367BB5);
+  color: white;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(16,45,89,.18);
+}
+
+.hero h1, .welcome-hero h1 {
+  color: white;
+}
+
+.panel {
+  border-radius: 18px;
+  border: 1px solid #DCE6F2;
+  box-shadow: 0 5px 20px rgba(21,59,112,.07);
+}
+
+button, .surah-btn {
+  transition: .25s ease;
+}
+
+button:hover, .surah-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(21,59,112,.15);
+}
+
+footer {
+  background: linear-gradient(135deg,#102D59,#153B70);
+  color: white;
+  padding: 35px 20px;
+  border-radius: 18px 18px 0 0;
+}
+
+@media(max-width:600px) {
+  .welcome-hero {
+    min-height: 280px;
+    padding: 30px 16px;
+  }
+  }
 </style>
 </head>
 <body>
