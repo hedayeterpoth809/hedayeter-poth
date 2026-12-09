@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হিজরি ক্যালেন্ডার | হেদায়েতের পথ</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:#f3f7fc;
+  color:#183456;
+}
+.container{
+  max-width:650px;
+  margin:25px auto;
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 5px 22px #102d5920;
+}
+.header{
+  background:#102D59;
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  border-bottom:4px solid #D6B45A;
+}
+.header h1{margin:0 0 10px;font-size:25px}
+.header p{margin:5px;color:#e7d49a}
+.today{
+  margin:18px;
+  padding:18px;
+  text-align:center;
+  background:#f3f7fc;
+  border:1px solid #e2e9f2;
+  border-radius:14px;
+}
+.today h2{color:#153B70;margin:8px}
+.today .date{
+  font-size:32px;
+  font-weight:bold;
+  color:#b38b2e;
+}
+.month-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 16px;
+  gap:8px;
+}
+.month-bar button{
+  border:0;
+  background:#153B70;
+  color:white;
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:18px;
+}
+.month-title{
+  font-weight:bold;
+  text-align:center;
+  color:#153B70;
+}
+.calendar{
+  padding:10px 14px 20px;
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+}
+.day-name,.day{
+  text-align:center;
+  padding:12px 2px;
+  border-radius:8px;
+}
+.day-name{
+  background:#102D59;
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+}
+.day{
+  background:#f3f7fc;
+  min-height:43px;
+  font-size:15px;
+}
+.day.today-mark{
+  background:#153B70;
+  color:white;
+  border:2px solid #D6B45A;
+  font-weight:bold;
+}
+.note{
+  padding:0 18px 20px;
+  text-align:center;
+  color:#66758a;
+  font-size:12px;
+}
+.back{
+  display:block;
+  text-align:center;
+  margin:15px;
+  color:#153B70;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🌙 হিজরি ক্যালেন্ডার</h1>
+    <p>হেদায়েতের পথ</p>
+    <p>Created by Shahriar Jibon</p>
+  </div>
+
+  <div class="today">
+    <div>আজকের হিজরি তারিখ</div>
+    <div class="date" id="todayDay">--</div>
+    <h2 id="todayMonth">লোড হচ্ছে...</h2>
+    <div id="todayYear"></div>
+    <p id="englishDate"></p>
+  </div>
+
+  <div class="month-bar">
+    <button onclick="changeMonth(-1)">❮</button>
+    <div class="month-title" id="monthTitle"></div>
+    <button onclick="changeMonth(1)">❯</button>
+  </div>
+
+  <div class="calendar" id="calendar"></div>
+
+  <div class="note">
+    হিজরি তারিখ চাঁদ দেখার কারণে বাংলাদেশে এক দিন
+    কম-বেশি হতে পারে।
+  </div>
+  <a class="back" href="index.html">⌂ হোমপেজে ফিরে যান</a>
+</div>
+
+<script>
+const fmt = new Intl.DateTimeFormat(
+  "en-u-ca-islamic-umalqura",
+  {day:"numeric",month:"long",year:"numeric"}
+);
+
+const bn = new Intl.NumberFormat("bn-BD");
+let anchor = new Date();
+
+function parts(date){
+  const p = {};
+  fmt.formatToParts(date).forEach(x=>p[x.type]=x.value);
+  return {
+    day:parseInt(p.day),
+    month:p.month,
+    year:p.year
+  };
+}
+
+function addDays(date,n){
+  const d=new Date(date);
+  d.setDate(d.getDate()+n);
+  return d;
+}
+
+function getMonthDates(date){
+  const target=parts(date);
+  let start=null,end=null;
+
+  for(let i=-20;i<=45;i++){
+    const d=addDays(date,i);
+    const p=parts(d);
+    if(p.month===target.month && p.year===target.year){
+      if(!start) start=d;
+      end=d;
+    }
+  }
+  return {start,end,target};
+}
+
+function render(){
+  const now=new Date();
+  const today=parts(now);
+  const current=getMonthDates(now);
+
+  document.getElementById("todayDay").textContent=bn.format(today.day);
+  document.getElementById("todayMonth").textContent=today.month;
+  document.getElementById("todayYear").textContent=
+    bn.format(today.year)+" হিজরি";
+
+  document.getElementById("englishDate").textContent=
+    new Intl.DateTimeFormat("bn-BD",{
+      day:"numeric",month:"long",year:"numeric"
+    }).format(now);
+
+  const data=getMonthDates(anchor);
+  document.getElementById("monthTitle").textContent=
+    data.target.month+" "+bn.format(data.target.year);
+
+  const cal=document.getElementById("calendar");
+  cal.innerHTML="";
+
+  ["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"].forEach(name=>{
+    const el=document.createElement("div");
+    el.className="day-name";
+    el.textContent=name;
+    cal.appendChild(el);
+  });
+
+  const firstWeekday=data.start.getDay();
+  for(let i=0;i<firstWeekday;i++){
+    const empty=document.createElement("div");
+    cal.appendChild(empty);
+  }
+
+  for(let d=new Date(data.start);d<=data.end;d=addDays(d,1)){
+    const p=parts(d);
+    const el=document.createElement("div");
+    el.className="day";
+    el.textContent=bn.format(p.day);
+
+    if(d.toDateString()===now.toDateString()){
+      el.classList.add("today-mark");
+    }
+    cal.appendChild(el);
+  }
+}
+
+function changeMonth(direction){
+  const data=getMonthDates(anchor);
+  anchor=direction<0
+    ? addDays(data.start,-1)
+    : addDays(data.end,1);
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
