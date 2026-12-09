@@ -451,9 +451,57 @@ footer {
     padding: 9px 10px;
   }
   }
+/* HIJRI DATE SIDE BOX */
+.hijri-side {
+  position: fixed;
+  left: 12px;
+  top: 190px;
+  width: 125px;
+  background: #102D59;
+  color: white;
+  padding: 14px 8px;
+  border: 2px solid #D6B45A;
+  border-radius: 14px;
+  text-align: center;
+  z-index: 20;
+  box-shadow: 0 5px 18px #102D5933;
+  text-decoration: none;
+}
+.hijri-side strong {
+  display: block;
+  color: #D6B45A;
+  font-size: 13px;
+}
+.hijri-side .hijri-number {
+  font-size: 27px;
+  font-weight: bold;
+}
+.hijri-side small {
+  display: block;
+  font-size: 11px;
+}
+@media(max-width:600px) {
+  .hijri-side {
+    position: relative;
+    left: auto;
+    top: auto;
+    display: block;
+    margin: 12px auto;
+    width: 90%;
+  }
+}
 </style>
 </head>
 <body>
+ <!-- HIJRI DATE BOX -->
+<a href="Hijri.html" class="hijri-side">
+  <strong>🌙 আজকের হিজরি</strong>
+  <span class="hijri-number" id="hijriDay">--</span>
+  <small id="hijriMonthYear">লোড হচ্ছে...</small>
+  <small style="color:#D6B45A;margin-top:8px;">
+    📅 পুরো মাস দেখুন
+  </small>
+</a> 
 <header class="premium-header">
   <div class="top-strip">
     🌙 আল্লাহর পথে চলুন, শান্তি খুঁজে পাবেন ❤️
@@ -801,5 +849,31 @@ Founder & Creator<br>
 })();
 </script>
 </section>
+<script>
+(function(){
+  const date = new Date();
+
+  const formatter = new Intl.DateTimeFormat(
+    "bn-BD-u-ca-islamic-umalqura",
+    {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Dhaka"
+    }
+  );
+
+  const parts = formatter.formatToParts(date);
+  const data = {};
+
+  parts.forEach(part => {
+    data[part.type] = part.value;
+  });
+
+  document.getElementById("hijriDay").textContent = data.day;
+  document.getElementById("hijriMonthYear").textContent =
+    data.month + " " + data.year + " হিজরি";
+})();
+</script>
 </body>
 </html>
