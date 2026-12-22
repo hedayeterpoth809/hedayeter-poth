@@ -144,12 +144,13 @@ body{
 
 <script>
 const fmt = new Intl.DateTimeFormat(
-  "bn-BD-u-ca-islamic-umalqura",
+  "bn-BD",
   {
-    day:"numeric",
-    month:"long",
-    year:"numeric",
-    numberingSystem:"latn"
+    calendar: "islamic-umalqura",
+    numberingSystem: "latn",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
   }
 );
 
